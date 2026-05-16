@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: hancelcardenas-service
+  namespace: hancelcardenas
+  labels:
+    app: hancelcardenas-nginx
+spec:
+  type: NodePort
+  selector:
+    app: hancelcardenas-nginx
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80

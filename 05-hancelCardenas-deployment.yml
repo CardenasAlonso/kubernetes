@@ -1,0 +1,48 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hancelcardenas-nginx
+  namespace: hancelcardenas
+  labels:
+    app: hancelcardenas-nginx
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: hancelcardenas-nginx
+
+  template:
+    metadata:
+      labels:
+        app: hancelcardenas-nginx
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.25-alpine
+          ports:
+            - containerPort: 80
+
+          env:
+            - name: APP_ENV
+              valueFrom:
+                configMapKeyRef:
+                  name: hancelcardenas-config
+                  key: APP_ENV
+
+            - name: APP_VERSION
+              valueFrom:
+                configMapKeyRef:
+                  name: hancelcardenas-config
+                  key: APP_VERSION
+            - name: APP_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: hancelcardenas-config
+                  key: APP_PORT
+            - name: SECRET_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: hancelcardenas-secret
+                  key: username
